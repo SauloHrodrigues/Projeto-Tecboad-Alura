@@ -1,43 +1,86 @@
 
 import './App.css'
+import { Banner } from './componetes/Banner'
+import { FormularioDeEventos } from './componetes/FormularioDeEventos'
+import { Tema } from './componetes/Tema'
 
-// no react componentes são funçoes qu começam com letra maiusculas
-
-function FormularioDeEventos() {
-  return (
-    <form className="form-evento">
-      <h2>Preencha para criar um evento?</h2>
-      <fieldset>
-        <label htmlFor="nome">Qual o nome do evento?</label>
-        <input type="text" id="nome" name="nome" placeholder="Digite o nome do evento" />
-      </fieldset>
-
-      <fieldset>
-        <label htmlFor="data">Data do evento?</label>
-        <input type="text" id="data" name="data" placeholder="Digite a data do evento" />
-      </fieldset>
-
-      <fieldset>
-        <label htmlFor="tipo">Qual o tipo do evento?</label>
-        <input type="text" id="tipo" name="tipo" placeholder="Digite o tipo do evento" />
-      </fieldset>
-      
-    </form>
-  )
-}
 
 function App() {
-  
+
+  const temas = [
+    {
+      id: 1,
+      nome: 'front-end'
+    },
+
+    {
+      id: 2,
+      nome: 'back-end'
+    },
+
+    {
+      id: 3,
+      nome: 'deveops'
+    },
+
+    {
+      id: 4,
+      nome: 'inteligencia artificial'
+    },
+
+    {
+      id: 5,
+      nome: 'data science'
+    },
+
+    {
+      id: 6,
+      nome: 'cloud'
+    }
+  ]
+
+
   return (
-   <main>
+    <main>
       <header>
         <img src="/logo.png" alt="Logo" />
       </header>
-       <section>
-          <img src="/banner.png" alt="banner" />
-        </section>
-        <FormularioDeEventos />
-   </main>
+
+      <Banner />
+
+      <FormularioDeEventos />
+
+      {temas.map(
+        function (item) {
+          return(
+            <section>
+              <Tema tema={item} />
+            </section>
+          )
+        }
+      )}
+
+      {/* 
+      <section>
+        <Tema tema={temas[1]} />
+      </section>
+
+      <section>
+        <Tema tema={temas[2]} />
+      </section>
+
+      <section>
+        <Tema tema={temas[3]} />
+      </section>
+
+      <section>
+        <Tema tema={temas[4]} />
+      </section>
+
+      <section>
+        <Tema tema={temas[5]} />
+      </section> */}
+    </main>
   )
 }
 
